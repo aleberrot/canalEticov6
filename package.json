@@ -8,7 +8,8 @@
     "build": "vite build",
     "dev": "vite",
     "check": "tsc --noEmit --jsx react-jsx --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM,DOM.Iterable --types vite/client --skipLibCheck --strict --allowImportingTsExtensions src/main.tsx",
-    "test:browser": "node tests/browser.e2e.cjs"
+    "test:browser": "node tests/browser.e2e.cjs",
+    "test:truth": "node tests/truth-confirmation.e2e.cjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

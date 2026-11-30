@@ -32,6 +32,8 @@ import {
 const INPUT_CLASS =
   'w-full px-4 py-3 bg-input-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary';
 
+const TRUTH_WARNING = 'Para grabar la denuncia, debes marcar «Declaro que la información es verídica».';
+
 const RELATIONSHIPS: RelacionEmpresa[] = [
   'TRABAJADOR',
   'CLIENTE',
@@ -77,6 +79,13 @@ export function ReportForm({ tipoDenuncia }: { tipoDenuncia: 'GENERAL' | 'LEY_KA
   const [error, setError] = useState('');
   const [codigo, setCodigo] = useState('');
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const truthRef = useRef<HTMLInputElement>(null);
+  const warnMissingTruth = () => {
+    setError(TRUTH_WARNING);
+    window.alert(TRUTH_WARNING);
+    truthRef.current?.focus({ preventScroll: true });
+    truthRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -114,13 +123,12 @@ export function ReportForm({ tipoDenuncia }: { tipoDenuncia: 'GENERAL' | 'LEY_KA
     if (submitting.current) return;
     setError('');
 
-    if (
-      !captcha ||
-      !reportDraft.aceptaVerdad
-    ) {
-      setError(
-        'Completa las declaraciones y la verificación de seguridad.',
-      );
+    if (!reportDraft.aceptaVerdad) {
+      warnMissingTruth();
+      return;
+    }
+    if (!captcha) {
+      setError('Completa la verificación de seguridad.');
       return;
     }
 
@@ -409,16 +417,26 @@ export function ReportForm({ tipoDenuncia }: { tipoDenuncia: 'GENERAL' | 'LEY_KA
 
             <label className="flex gap-3">
               <input
+                ref={truthRef}
                 type="checkbox"
                 checked={reportDraft.aceptaVerdad}
-                onChange={(event) =>
-                  updateField('aceptaVerdad', event.target.checked)
-                }
+                aria-invalid={error === TRUTH_WARNING || undefined}
+                onChange={(event) => {
+                  updateField('aceptaVerdad', event.target.checked);
+                  if (event.target.checked && error === TRUTH_WARNING) setError('');
+                }}
               />
               Declaro que la información es verídica.
             </label>
             <SimpleCaptcha onVerify={setCaptcha} />
             <button
+              type="submit"
+              onClick={(event) => {
+                if (!reportDraft.aceptaVerdad) {
+                  event.preventDefault();
+                  warnMissingTruth();
+                }
+              }}
               disabled={loading || !sucursales.ready}
               className="flex w-full justify-center gap-2 rounded bg-primary p-4 text-primary-foreground"
             >
