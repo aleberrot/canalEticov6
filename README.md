@@ -57,3 +57,7 @@ El frontend guarda denuncias y aportes mediante la API. El backend registra sus 
 Publicar el frontend no migra PostgreSQL ni configura el correo. Después del despliegue, verificar el origen incluido en el bundle, los canales y la API activa. Los informes fechados documentan sus versiones históricas y no sustituyen la comprobación del entorno actual.
 
 El CAPTCHA actual se valida en el navegador y la administración conserva autenticación Basic en el almacenamiento del navegador; sus límites están documentados en las auditorías. Sucursales y cambios de alojamiento mantienen su alcance comercial separado de las correcciones originales. Este README no modifica acuerdos de pagos, propiedad o soporte.
+
+## Instalación en servidor del cliente
+
+Consultar [despliegue en servidor](docs/DESPLIEGUE_SERVIDOR.md). El Dockerfile es opcional; también se puede servir dist con Nginx o IIS. La entrega no incluye credenciales ni copias de datos reales.
